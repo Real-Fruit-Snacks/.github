@@ -1,0 +1,5 @@
+name = "Community"
+description = "Shared issue forms and contribution templates for RFS"
+
+[panel]
+kind = "orbit"

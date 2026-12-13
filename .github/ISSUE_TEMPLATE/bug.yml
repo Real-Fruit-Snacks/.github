@@ -1,34 +1,42 @@
 name: Bug report
-description: Report a reproducible defect or platform issue
+description: Describe a problem you can reproduce
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use sample data and remove private details from screenshots and logs.
+        For a security concern, follow the project's security policy.
   - type: textarea
     id: summary
     attributes:
-      label: What happened
-      description: Plain description of the input, command or action, and actual output.
-    validations:
-      required: true
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected behavior
-      description: What you expected to happen instead.
+      label: What happened?
+      description: Include the exact message if there was one. Explain what you were trying to do.
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
-      label: Reproduction steps
+      label: How can we reproduce it?
+      description: Start with a fresh session and use a small example.
       placeholder: |
-        1. Run `tool --version`
-        2. Run `tool ...`
+        1. Open the app.
+        2. Choose a sample file.
+        3. Select Save.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Describe the result you wanted to see.
     validations:
       required: true
   - type: input
     id: env
     attributes:
-      label: OS and version
-      placeholder: "Windows 11 24H2 / Rust 1.84 / tool v1.0.0"
+      label: App version and platform
+      description: Include the operating system and, for web apps, the browser. Write “unknown” for anything you cannot find.
+      placeholder: "Version 1.2.0 on Windows 11"
     validations:
       required: true

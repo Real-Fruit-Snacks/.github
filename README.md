@@ -1,18 +1,44 @@
 # .github
 
-Defaults for every repo: templates, security, and funding
+Shared issue forms and contribution templates for RFS
 
-Community health defaults inherited automatically by every `Real-Fruit-Snacks` repository that does not define its own override.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
+  <img src="docs/assets/cover-light.svg" width="100%" alt="Real-Fruit-Snacks community templates. An orange sun framed by steel ridges and orbital paths.">
+</picture>
 
-## What's in it
+## Report a problem
 
-| Path | Does |
-|---|---|
-| `.github/FUNDING.yml` | Enables the Sponsor button across repositories |
-| `.github/ISSUE_TEMPLATE/bug.yml` | Structured bug report form |
-| `.github/ISSUE_TEMPLATE/feature.yml` | Structured feature request form |
-| `.github/PULL_REQUEST_TEMPLATE.md` | Pull request verification checklist |
-| `SECURITY.md` | Private vulnerability reporting instructions |
-| `AGENTS.md` | Cyclorama Dawn `v2.1.0` repository guardrails |
+Open **Issues → New issue** in the project you use.
+Choose **Bug report** for a problem you can reproduce or **Feature request** to suggest a change.
 
-Brand tokens, marks, covers, and repository templates live in [rfs-brand](https://github.com/Real-Fruit-Snacks/rfs-brand). Application color themes live in [rfs-themes](https://github.com/Real-Fruit-Snacks/rfs-themes).
+- Include the app version and the platform you tried.
+- Describe one task and the result you expected.
+- Use sample data and remove personal details from screenshots.
+- Follow the [security policy](SECURITY.md) for private reports.
+
+## Contribute a change
+
+Start with the project’s own contribution guide.
+Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to describe the change, how you tested it and what still needs checking.
+
+## For maintainers
+
+GitHub supplies these defaults when a project has no equivalent file.
+You can follow the links below to inspect each file.
+
+| Shared file | Purpose |
+| --- | --- |
+| [Bug report](.github/ISSUE_TEMPLATE/bug.yml) | Reproduce a problem |
+| [Feature request](.github/ISSUE_TEMPLATE/feature.yml) | Describe a task and a useful outcome |
+| [Funding](.github/FUNDING.yml) | Show the sponsor link |
+| [Security policy](SECURITY.md) | Find a private reporting channel |
+
+A project with its own issue template folder can replace the entire set of shared forms.
+See [GitHub’s rules for community files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).
+
+## Help and reuse
+
+[Suggest a template change](https://github.com/Real-Fruit-Snacks/.github/issues/new/choose) · [Browse the projects](https://real-fruit-snacks.github.io/) · [Open the brand manual](https://real-fruit-snacks.github.io/rfs-brand/)
+
+These files serve Real-Fruit-Snacks projects. Check each project’s license before reusing its code or artwork.
