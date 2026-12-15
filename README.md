@@ -4,7 +4,7 @@ Shared issue forms and contribution templates for RFS
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cover-dark.svg">
-  <img src="docs/assets/cover-light.svg" width="100%" alt="Real-Fruit-Snacks community templates. An orange sun framed by steel ridges and orbital paths.">
+  <img src="docs/assets/cover-light.svg" width="100%" alt="Real-Fruit-Snacks Community. A paper plane loops above three cabins connected by strings of lights.">
 </picture>
 
 ## Report a problem
