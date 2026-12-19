@@ -1,17 +1,25 @@
 ## What changed
 
-<!-- Name the task this improves and link the issue if there is one. -->
+<!-- Describe the task and the result. Link the issue if there is one. -->
 
 ## How to check it
 
-<!-- Include the platform, steps or commands, expected result and what you observed. Mention anything you could not test. -->
+<!-- Give the platform, steps or commands, expected result and what you observed.
+Use sample data. Remove private details from screenshots, logs and examples. -->
 
 ## Before review
 
-<!-- Keep the checks that apply to your change. -->
+<!-- Keep only the checks that apply. Leave unfinished checks open and explain them below. -->
 
 - [ ] I tested the main task and an error or cancellation path.
-- [ ] I checked light and dark themes, narrow layouts and keyboard navigation for interface changes.
-- [ ] I checked terminal output with color disabled and with output redirected for command-line changes.
-- [ ] I updated the affected examples, downloads and documentation.
-- [ ] I reviewed every changed file and removed local instructions, private data and temporary output.
+- [ ] I checked narrow layouts, larger text, keyboard focus and contrast in both themes.
+- [ ] I checked the start, middle and end of each animation, interrupted it and tried reduced motion.
+- [ ] I checked terminal output with color disabled and with output redirected.
+- [ ] I updated affected examples, downloads, setup steps and documentation.
+- [ ] I reviewed the files in this change for local instructions, private data and temporary output.
+
+## Before merging
+
+- [ ] GitHub checks passed on the latest commit.
+
+<!-- List any checks you could not run, why, and what still needs checking. -->

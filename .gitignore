@@ -1,3 +1,7 @@
 # Keep assistant instructions in each local checkout.
 AGENTS.md
 AGENTS.override.md
+.codex/
+.venv/
+__pycache__/
+/brand-source/

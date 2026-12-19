@@ -1,24 +1,24 @@
 name: Bug report
-description: Describe a problem you can reproduce
+description: Report a problem, even if it only happened once
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        This report is public. Use sample data and remove private details from screenshots and logs.
-        For a security concern, follow the project's security policy.
+        Anyone can read a public issue. Use sample data and remove personal details from screenshots and logs.
+        Keep passwords, keys and recovery phrases private. For a security concern, follow the project’s security policy.
   - type: textarea
     id: summary
     attributes:
       label: What happened?
-      description: Include the exact message if there was one. Explain what you were trying to do.
+      description: Describe the task and what went wrong. Include any error message after removing private details.
     validations:
       required: true
   - type: textarea
     id: repro
     attributes:
       label: How can we reproduce it?
-      description: Start with a fresh session and use a small example.
+      description: List the steps in order. If it happened only once, tell us what you did just before it happened.
       placeholder: |
         1. Open the app.
         2. Choose a sample file.
@@ -40,3 +40,9 @@ body:
       placeholder: "Version 1.2.0 on Windows 11"
     validations:
       required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional details
+      description: For a display problem, mention the theme, window size or display scale. For motion, describe when it stops or jumps.
+      placeholder: The button label disappears when I hover over it in the dark theme.

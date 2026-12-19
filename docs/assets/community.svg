@@ -15,12 +15,20 @@
 <radialGradient id="co-torch" ><stop offset="0" stop-color="#FFAC30" stop-opacity="0.89"/><stop offset="0.34" stop-color="#FFAC30" stop-opacity="0.49"/><stop offset="0.73" stop-color="#FFAC30" stop-opacity="0.14"/><stop offset="1" stop-color="#FFAC30" stop-opacity="0"/></radialGradient></defs>
 <style>
 @media (prefers-reduced-motion:no-preference) {
-.co-plane{animation:co-deliver 2190ms cubic-bezier(.18,.77,.21,1) backwards}
-.co-route{animation:co-flight 1930ms ease-out backwards}
-.co-lamps{animation:co-dusk 2750ms ease-in-out 320ms backwards}
-@keyframes co-dusk{0%{opacity:.28}48%{opacity:1}75%{opacity:.66}100%{opacity:1}}
-@keyframes co-deliver{0%{opacity:0;transform:translate(-83px,38px)rotate(14deg) scale(.7)}56%{opacity:1;transform:translate(-8px,-5px)rotate(-4deg)}}
-@keyframes co-flight{0%{opacity:0}50%{opacity:.63}100%{opacity:1}}
+.co-plane{animation:co-deliver 1900ms cubic-bezier(.2,.72,.25,1) backwards}
+.co-route{animation:co-flight 1690ms ease-out 120ms backwards}
+.co-lamps{animation:co-dusk 1500ms ease-out 250ms backwards}
+@keyframes co-dusk{from{opacity:.35}to{opacity:1}}
+@keyframes co-deliver{
+  from{opacity:0;transform:translate(-92px,50px) rotate(9deg) scale(.72)}
+  62%{opacity:1;transform:translate(-18px,8px) rotate(2deg) scale(.96)}
+  to{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
+}
+@keyframes co-flight{
+  from{opacity:0;clip-path:inset(-5px 42% -5px -5px) fill-box}
+  60%{opacity:.85}
+  to{opacity:1;clip-path:inset(-5px -5px -5px -5px) fill-box}
+}
 }
 </style>
 <g transform="translate(-222.2 0) scale(0.56 0.56)"><defs>

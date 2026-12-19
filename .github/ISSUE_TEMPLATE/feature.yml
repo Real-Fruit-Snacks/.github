@@ -5,7 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Describe one task per request. This form is public, so use fictional names and sample data.
+        Describe one task per request. Anyone can read a public issue. Use fictional names and sample data.
+        Keep account details, passwords, keys and recovery phrases private.
   - type: textarea
     id: problem
     attributes:
