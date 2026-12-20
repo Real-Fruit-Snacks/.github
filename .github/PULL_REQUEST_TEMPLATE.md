@@ -13,6 +13,7 @@ Use sample data. Remove private details from screenshots, logs and examples. -->
 
 - [ ] I tested the main task and an error or cancellation path.
 - [ ] I checked narrow layouts, larger text, keyboard focus and contrast in both themes.
+- [ ] I switched tabs and stepped through items with short and long labels. The panel kept its size and the controls stayed in place.
 - [ ] I checked the start, middle and end of each animation, interrupted it and tried reduced motion.
 - [ ] I checked terminal output with color disabled and with output redirected.
 - [ ] I updated affected examples, downloads, setup steps and documentation.

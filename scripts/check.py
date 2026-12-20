@@ -2,9 +2,11 @@
 
 import argparse
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 import yaml
 
@@ -76,6 +78,23 @@ def check_templates():
     print("[ok] Funding, private reporting and pull request files present")
 
 
+def check_canvas(path):
+    """Keep the space reserved for the banner identical in all four variants."""
+    if path.suffix == ".svg":
+        svg = ET.parse(path).getroot()
+        if svg.get("viewBox") != "0 0 1200 560":
+            raise ValueError(f"{path.name} needs a 1200 × 560 viewBox")
+        size = (int(svg.get("width", "0")), int(svg.get("height", "0")))
+    else:
+        with path.open("rb") as image:
+            header = image.read(24)
+        if len(header) != 24 or header[12:16] != b"IHDR":
+            raise ValueError(f"Invalid PNG header in {path.name}")
+        size = struct.unpack(">II", header[16:24])
+    if size != (1200, 560):
+        raise ValueError(f"{path.name} needs a 1200 × 560 canvas")
+
+
 def check_covers(brand):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as output:
@@ -87,6 +106,7 @@ def check_covers(brand):
         for theme in ("dark", "light"):
             for extension in ("svg", "png"):
                 filename = f"cover-{theme}.{extension}"
+                check_canvas(ART / filename)
                 if (ART / filename).read_bytes() != (Path(output) / filename).read_bytes():
                     raise ValueError(f"Rebuild {filename} using docs/CHECKS.md")
                 if f'"docs/assets/{filename}"' not in readme:
@@ -102,7 +122,7 @@ def main():
         check_templates()
         if args.brand:
             check_covers(args.brand)
-    except (OSError, KeyError, ValueError, TypeError, AttributeError, yaml.YAMLError,
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, ET.ParseError, yaml.YAMLError,
             subprocess.CalledProcessError) as error:
         print(f"[x] {error}", file=sys.stderr)
         return 1

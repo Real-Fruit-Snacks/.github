@@ -44,5 +44,5 @@ body:
     id: context
     attributes:
       label: Additional details
-      description: For a display problem, mention the theme, window size or display scale. For motion, describe when it stops or jumps.
-      placeholder: The button label disappears when I hover over it in the dark theme.
+      description: For display or motion issues, mention your theme, window size or zoom level. Describe what moved and what you selected just before it happened.
+      placeholder: At 150% zoom, the Next button moves up when I switch to a shorter description.

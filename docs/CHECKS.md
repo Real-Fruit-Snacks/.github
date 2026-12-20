@@ -18,6 +18,12 @@ pushes to `main` and pull requests.
 4. Read the [pull request template](../.github/PULL_REQUEST_TEMPLATE.md) as a
    contributor. Check that private details stay out of examples.
 
+For interface changes, repeat the same action with the shortest and longest
+content. Leave the pointer over **Next** and advance twice. Check that the
+button stays under the pointer and the panel keeps its shape. Repeat with
+the keyboard and at 200% zoom. Text should wrap without hiding actions or
+moving focus. Let the layout adapt when the window or text size changes.
+
 Each project can supply its own forms. See [GitHub’s issue form syntax](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)
 for field options.
 
@@ -29,9 +35,10 @@ Use the same trusted brand revision as the workflow.
 
 1. Run `git clone --filter=blob:none --no-checkout https://github.com/Real-Fruit-Snacks/rfs-brand.git brand-source`.
 2. Select the generator and tokens with `git -C brand-source sparse-checkout set --no-cone /tools/ /brand/tokens/rfs.tokens.json`.
-3. Run `git -C brand-source checkout --detach 8d1da08c6de3d62457bf8ce07074a77afa383797`.
+3. Run `git -C brand-source checkout --detach a33b4b7862eb52ff3a6c88f0c0e42a31d8debe6b`.
 4. Run `python scripts/check.py --brand brand-source`. This rebuilds the four
-   README images in a temporary folder and checks them against the tracked files.
+   README images in a temporary folder, compares them with the tracked files
+   and checks that both themes and motion settings share a 1200 × 560 canvas.
 
 To change the cover, edit the source drawing and run
 `python brand-source/tools/make-cover.py docs/assets/cover.toml --out brand-source/rendered`.
