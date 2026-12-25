@@ -44,7 +44,7 @@ jobs:
           args: >-
             --no-progress --max-retries 4 --retry-wait-time 10 --timeout 30
             --accept 200,206
-            README.md SECURITY.md 'docs/*.md'
+            README.md CONTRIBUTING.md SECURITY.md 'docs/*.md'
           fail: true
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -21,7 +21,7 @@ Choose **Bug report** for something that went wrong or **Feature request** to su
 
 ## Contribute a change
 
-Start with the project’s own contribution guide if it has one.
+Start with the project’s own contribution guide if it has one, or the [shared guide](CONTRIBUTING.md) if it doesn’t.
 Use the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) to describe the change, how you tested it and what still needs checking.
 
 ## For maintainers
@@ -35,6 +35,7 @@ A project with its own issue forms or issue template configuration replaces the 
 | [Feature request](.github/ISSUE_TEMPLATE/feature.yml) | Describe a task and a useful outcome |
 | [Issue chooser](.github/ISSUE_TEMPLATE/config.yml) | Point security concerns to the policy and close blank issues |
 | [Funding](.github/FUNDING.yml) | Show the sponsor link |
+| [Contribution guide](CONTRIBUTING.md) | Prepare, test and describe a change |
 | [Security policy](SECURITY.md) | Find a private reporting channel |
 
 [Check the templates and artwork](docs/CHECKS.md) before changing a shared file.

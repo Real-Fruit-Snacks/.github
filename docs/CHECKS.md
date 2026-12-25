@@ -13,7 +13,8 @@ pushes to `main` and pull requests.
    When adding or changing a field, update its ID, type and required flag in
    `FORMS` in [the checker](../scripts/check.py). It also checks that the
    issue chooser closes blank issues and links to the security policy, and
-   that the funding file, security policy and pull request template are present.
+   that the funding file, contribution guide, security policy and pull request
+   template are present.
 3. In GitHub’s [issue chooser](https://github.com/Real-Fruit-Snacks/.github/issues/new/choose),
    follow the security link, then preview a report with sample data. Check that
    the prompts make sense without a screenshot and that the optional details can

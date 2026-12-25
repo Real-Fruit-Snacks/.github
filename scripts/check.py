@@ -124,10 +124,14 @@ def check_templates():
     funding = yaml.safe_load((SHARED / "FUNDING.yml").read_text(encoding="utf-8"))
     if not funding.get("github"):
         raise ValueError("Missing GitHub sponsor account")
-    for path in (ROOT / "SECURITY.md", SHARED / "PULL_REQUEST_TEMPLATE.md"):
+    for path in (
+        ROOT / "CONTRIBUTING.md",
+        ROOT / "SECURITY.md",
+        SHARED / "PULL_REQUEST_TEMPLATE.md",
+    ):
         if not path.read_text(encoding="utf-8").strip():
             raise ValueError(f"{path.name} is empty")
-    print("[ok] Funding, private reporting and pull request files present")
+    print("[ok] Funding, contribution, security and pull request files present")
 
 
 def check_canvas(path):
