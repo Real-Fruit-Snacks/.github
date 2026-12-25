@@ -1,12 +1,12 @@
 """Validate the RFS community forms and compare the checked-in artwork."""
 
 import argparse
-from pathlib import Path
 import struct
 import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import yaml
 
@@ -54,7 +54,9 @@ def check_form(path):
             raise ValueError(f"{path.name} needs a unique label for {ident}")
         kind, mandatory = expected[ident]
         if field["type"] != kind or required is not mandatory:
-            raise ValueError(f"{path.name} expects {ident} to be {kind}, required={mandatory}")
+            raise ValueError(
+                f"{path.name} expects {ident} to be {kind}, required={mandatory}"
+            )
         ids.add(ident)
         labels.add(label)
     missing = sorted(expected.keys() - ids)
@@ -99,7 +101,13 @@ def check_covers(brand):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as output:
         subprocess.run(
-            [sys.executable, brand / "tools/make-cover.py", ART / "cover.toml", "--out", output],
+            [
+                sys.executable,
+                brand / "tools/make-cover.py",
+                ART / "cover.toml",
+                "--out",
+                output,
+            ],
             check=True,
             stdout=subprocess.DEVNULL,
         )
@@ -107,7 +115,9 @@ def check_covers(brand):
             for extension in ("svg", "png"):
                 filename = f"cover-{theme}.{extension}"
                 check_canvas(ART / filename)
-                if (ART / filename).read_bytes() != (Path(output) / filename).read_bytes():
+                if (ART / filename).read_bytes() != (
+                    Path(output) / filename
+                ).read_bytes():
                     raise ValueError(f"Rebuild {filename} using docs/CHECKS.md")
                 if f'"docs/assets/{filename}"' not in readme:
                     raise ValueError(f"Missing {filename} in README.md")
@@ -116,14 +126,26 @@ def check_covers(brand):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--brand", type=Path, help="also rebuild covers with a trusted RFS brand checkout")
+    parser.add_argument(
+        "--brand",
+        type=Path,
+        help="also rebuild covers with a trusted RFS brand checkout",
+    )
     args = parser.parse_args()
     try:
         check_templates()
         if args.brand:
             check_covers(args.brand)
-    except (OSError, KeyError, ValueError, TypeError, AttributeError, ET.ParseError, yaml.YAMLError,
-            subprocess.CalledProcessError) as error:
+    except (
+        OSError,
+        KeyError,
+        ValueError,
+        TypeError,
+        AttributeError,
+        ET.ParseError,
+        yaml.YAMLError,
+        subprocess.CalledProcessError,
+    ) as error:
         print(f"[x] {error}", file=sys.stderr)
         return 1
     return 0
