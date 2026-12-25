@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ROOT / ".github"
 ART = ROOT / "docs/assets"
+POLICY = "https://github.com/Real-Fruit-Snacks/.github/blob/main/SECURITY.md"
 
 # Field IDs identify the prompts. Keep optional context optional across projects.
 FORMS = {
@@ -66,11 +67,28 @@ def check_form(path):
     return form["name"].strip().casefold()
 
 
+def check_chooser(path):
+    chooser = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if chooser.get("blank_issues_enabled") is not False:
+        raise ValueError(f"{path.name} needs blank_issues_enabled: false")
+    links = chooser.get("contact_links") or []
+    for link in links:
+        if not all(
+            str(link.get(key) or "").strip() for key in ("name", "url", "about")
+        ):
+            raise ValueError(f"{path.name} needs a name, url and about for each link")
+    # Other repositories show this link, so a relative address would not resolve.
+    if POLICY not in [link["url"] for link in links]:
+        raise ValueError(f"{path.name} needs a link to {POLICY}")
+    print(f"[ok] {path.name} · blank issues closed, security policy linked")
+
+
 def check_templates():
     folder = SHARED / "ISSUE_TEMPLATE"
     names = [check_form(folder / name) for name in FORMS]
     if len(set(names)) != len(names):
         raise ValueError("Issue forms need different names")
+    check_chooser(folder / "config.yml")
     funding = yaml.safe_load((SHARED / "FUNDING.yml").read_text(encoding="utf-8"))
     if not funding.get("github"):
         raise ValueError("Missing GitHub sponsor account")
