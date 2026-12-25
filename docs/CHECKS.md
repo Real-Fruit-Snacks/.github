@@ -7,7 +7,7 @@ pushes to `main`, pull requests and the fourth of each month.
 ## Forms and guidance
 
 1. Install the dependencies with `python -m pip install -r scripts/requirements.txt`.
-2. Run `python scripts/check.py`. It checks the two issue forms for duplicate
+2. Run `python scripts/check.py`. It checks the three issue forms for duplicate
    labels and IDs, misspelled keys, the opening notice, missing fields and
    incorrect required flags.
    When adding or changing a field, update its ID, type and required flag in
@@ -16,9 +16,10 @@ pushes to `main`, pull requests and the fourth of each month.
    that the funding file, contribution guide, security policy and pull request
    template are present.
 3. In GitHub’s [issue chooser](https://github.com/Real-Fruit-Snacks/.github/issues/new/choose),
-   follow the security link, then preview a report with sample data. Check that
-   the prompts make sense without a screenshot and that the optional details can
-   stay blank. Leave the form unsubmitted.
+   follow the security link and open **Request a private contact**. Then preview
+   a report with sample data. Check that the prompts make sense without a
+   screenshot and that the optional details can stay blank. Leave the forms
+   unsubmitted.
 4. Read the [pull request template](../.github/PULL_REQUEST_TEMPLATE.md) as a
    contributor. Check that private details stay out of examples.
 

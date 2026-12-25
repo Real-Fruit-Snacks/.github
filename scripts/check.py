@@ -29,6 +29,9 @@ FORMS = {
         "proposal": ("textarea", True),
         "workaround": ("textarea", False),
     },
+    "contact.yml": {
+        "request": ("checkboxes", True),
+    },
 }
 # GitHub refuses the whole form when a key is misspelled.
 FORM_KEYS = {
@@ -44,6 +47,7 @@ FORM_KEYS = {
 FIELD_KEYS = {"type", "id", "attributes", "validations"}
 ATTRIBUTES = {
     "markdown": {"value"},
+    "checkboxes": {"label", "description", "options"},
     "input": {"label", "description", "placeholder", "value"},
     "textarea": {"label", "description", "placeholder", "value", "render"},
 }
@@ -80,7 +84,14 @@ def check_form(path):
     for field in body[1:]:
         ident = field["id"]
         label = field["attributes"]["label"].strip().casefold()
-        required = field.get("validations", {}).get("required", False)
+        if field["type"] == "checkboxes":
+            # GitHub reads the flag from each option instead of the field.
+            required = all(
+                option.get("required", False)
+                for option in field["attributes"]["options"]
+            )
+        else:
+            required = field.get("validations", {}).get("required", False)
         if ident not in expected or ident in ids:
             raise ValueError(f"{path.name} has an unexpected or repeated ID {ident}")
         if not label or label in labels:

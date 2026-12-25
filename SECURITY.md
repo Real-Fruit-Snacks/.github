@@ -4,7 +4,7 @@ Keep sensitive details private. Leave identifying information, logs and attachme
 
 ## Contact the maintainer
 
-Open the affected repository’s **Security** tab and choose **Report a vulnerability** if it’s available. Otherwise, open a new issue and ask for a private reporting channel. A short request such as “How can I contact the maintainer privately?” is enough. If you have to pick a form, use **Bug report** and write “private” in the other required fields.
+Open the affected repository’s **Security** tab and choose **Report a vulnerability** if it’s available. Otherwise, [request a private contact](https://github.com/Real-Fruit-Snacks/.github/issues/new?template=contact.yml). That request is public, so leave out the details.
 
 Once you have a private channel, include the project name, version, platform and a brief description of what happened. Use a small example with fictional data. Remove account names, private file paths and credentials before sharing anything.
 

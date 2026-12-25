@@ -1,0 +1,14 @@
+name: Request a private contact
+description: Ask the maintainer how to get in touch privately
+title: Private contact request
+body:
+  - type: markdown
+    attributes:
+      value: Anyone can read this request. Leave the title as written and keep technical details, filenames, logs and attachments private.
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Contact request
+      options:
+        - label: I would like a way to reach the maintainer privately.
+          required: true

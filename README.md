@@ -33,6 +33,7 @@ A project with its own issue forms or issue template configuration replaces the 
 | --- | --- |
 | [Bug report](.github/ISSUE_TEMPLATE/bug.yml) | Reproduce a problem |
 | [Feature request](.github/ISSUE_TEMPLATE/feature.yml) | Describe a task and a useful outcome |
+| [Private contact](.github/ISSUE_TEMPLATE/contact.yml) | Ask for a private channel without sharing details |
 | [Issue chooser](.github/ISSUE_TEMPLATE/config.yml) | Point security concerns to the policy and close blank issues |
 | [Funding](.github/FUNDING.yml) | Show the sponsor link |
 | [Contribution guide](CONTRIBUTING.md) | Prepare, test and describe a change |
