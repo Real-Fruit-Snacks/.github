@@ -2,7 +2,7 @@
 
 Run these checks from the repository root in a Python 3.13 virtual environment.
 The [GitHub workflow](../.github/workflows/check.yml) also checks the links on
-pushes to `main` and pull requests.
+pushes to `main`, pull requests and the fourth of each month.
 
 ## Forms and guidance
 
