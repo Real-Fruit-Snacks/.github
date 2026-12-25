@@ -30,10 +30,34 @@ FORMS = {
         "workaround": ("textarea", False),
     },
 }
+# GitHub refuses the whole form when a key is misspelled.
+FORM_KEYS = {
+    "name",
+    "description",
+    "title",
+    "labels",
+    "assignees",
+    "projects",
+    "type",
+    "body",
+}
+FIELD_KEYS = {"type", "id", "attributes", "validations"}
+ATTRIBUTES = {
+    "markdown": {"value"},
+    "input": {"label", "description", "placeholder", "value"},
+    "textarea": {"label", "description", "placeholder", "value", "render"},
+}
+
+
+def check_keys(where, mapping, allowed):
+    unknown = sorted(mapping.keys() - allowed)
+    if unknown:
+        raise ValueError(f"{where} has unknown keys: {', '.join(unknown)}")
 
 
 def check_form(path):
     form = yaml.safe_load(path.read_text(encoding="utf-8"))
+    check_keys(path.name, form, FORM_KEYS)
     for key in ("name", "description"):
         if not isinstance(form.get(key), str) or not form[key].strip():
             raise ValueError(f"{path.name} needs {key}")
@@ -42,6 +66,14 @@ def check_form(path):
         raise ValueError(f"{path.name} needs a privacy notice before the first field")
     if not body[0]["attributes"]["value"].strip():
         raise ValueError(f"{path.name} has an empty privacy notice")
+
+    for field in body:
+        where = f"{path.name} {field.get('id', field['type'])}"
+        check_keys(where, field, FIELD_KEYS)
+        if field["type"] not in ATTRIBUTES:
+            raise ValueError(f"{where} has an unknown type {field['type']}")
+        check_keys(where, field["attributes"], ATTRIBUTES[field["type"]])
+        check_keys(where, field.get("validations", {}), {"required"})
 
     expected = FORMS[path.name]
     ids, labels = set(), set()

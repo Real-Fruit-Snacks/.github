@@ -8,7 +8,8 @@ pushes to `main` and pull requests.
 
 1. Install the dependencies with `python -m pip install -r scripts/requirements.txt`.
 2. Run `python scripts/check.py`. It checks the two issue forms for duplicate
-   labels and IDs, the opening notice, missing fields and incorrect required flags.
+   labels and IDs, misspelled keys, the opening notice, missing fields and
+   incorrect required flags.
    When adding or changing a field, update its ID, type and required flag in
    `FORMS` in [the checker](../scripts/check.py). It also checks that the
    issue chooser closes blank issues and links to the security policy, and
