@@ -11,7 +11,7 @@ Shared issue forms and contribution templates for RFS
 
 ## Report a problem
 
-Find the [project you use](https://real-fruit-snacks.github.io/#repositories) and open **Issues → New issue** there.
+Find the [project you use](https://github.com/Real-Fruit-Snacks?tab=repositories) and open **Issues → New issue** there.
 Choose **Bug report** for something that went wrong or **Feature request** to suggest a change.
 
 - Include the app version and the platform you tried.
