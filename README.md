@@ -48,5 +48,5 @@ See [GitHub’s rules for community files](https://docs.github.com/en/communitie
 
 ## License
 
+[MIT](LICENSE) for this repository, artwork included. The RFS name and logo are not covered.
 Check each project’s license before reusing its code or artwork.
-This repository does not specify a separate license.
