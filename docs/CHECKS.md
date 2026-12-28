@@ -40,7 +40,7 @@ Use the same trusted brand revision as the workflow.
 
 1. Run `git clone --filter=blob:none --no-checkout https://github.com/Real-Fruit-Snacks/rfs-brand.git brand-source`.
 2. Select the generator and tokens with `git -C brand-source sparse-checkout set --no-cone /tools/ /brand/tokens/rfs.tokens.json`.
-3. Run `git -C brand-source checkout --detach a33b4b7862eb52ff3a6c88f0c0e42a31d8debe6b`.
+3. Run `git -C brand-source checkout --detach 1990603c1be293eb74d6d256f26f0b3a9c70eaaa`.
 4. Run `python scripts/check.py --brand brand-source`. This rebuilds the four
    README images in a temporary folder, compares them with the tracked files
    and checks that both themes and motion settings share a 1200 × 560 canvas.
